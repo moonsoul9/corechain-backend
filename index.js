@@ -12,8 +12,8 @@ const ejs = require("ejs");
 const app = express();
 const PORT = process.env.PORT || 3001;
 const path = require("path");
-  
-app.set("trust proxy", true);
+
+app.set("trust proxy", 1);
 
 // -------------------- Basic env checks --------------------
 const requiredEnv = ["EMAIL", "PASSKEY", "RECIEVER_EMAIL", "API_KEY"];
