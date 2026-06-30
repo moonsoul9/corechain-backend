@@ -13,7 +13,6 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 const path = require("path");
 
-app.set("trust proxy", 1);
 
 // -------------------- Basic env checks --------------------
 const requiredEnv = ["EMAIL", "PASSKEY", "RECIEVER_EMAIL", "API_KEY"];
@@ -27,6 +26,8 @@ for (const k of requiredEnv) {
 
 // -------------------- Security middlewares --------------------
 app.disable("x-powered-by");
+app.set("trust proxy",1)
+
 app.use(helmet()); // sets many safe headers
 app.use(express.json({ limit: "100kb" })); // avoid huge payloads
 
